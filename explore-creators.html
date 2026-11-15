@@ -52,7 +52,6 @@ auth.onAuthStateChanged(user=>{
  if(user)return;
  $("creatorGateStatus").textContent="Create a Creator account or sign in to submit your profile.";
 });
-*/
 db.collection("creatorProfiles").where("isPublic","==",true).where("status","==","verified").onSnapshot(s=>{all=s.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.status==="verified");populateCities();render()},e=>{$("creatorGrid").innerHTML='<div class="empty-state"><h2>Creator directory is being prepared</h2><p>Verified profiles will appear here after the team completes review.</p></div>';$("creatorCount").textContent="Directory unavailable";console.error(e)});
 }
 function populateCities(){const select=$("creatorCity"),old=select.value,cities=[...new Set(all.map(x=>x.city).filter(Boolean))].sort();select.innerHTML='<option value="">All cities</option>'+cities.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join("");select.value=old}
